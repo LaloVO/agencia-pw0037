@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Outfit:wght@200;300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 38 45% 92%;
+    --foreground: 28 15% 9%;
+
+    --card: 38 40% 95%;
+    --card-foreground: 28 15% 9%;
+
+    --popover: 38 40% 95%;
+    --popover-foreground: 28 15% 9%;
+
+    --primary: 38 56% 49%;
+    --primary-foreground: 38 45% 92%;
+
+    --secondary: 38 22% 87%;
+    --secondary-foreground: 28 15% 9%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --muted: 38 28% 88%;
+    --muted-foreground: 28 13% 54%;
+
+    --accent: 38 56% 49%;
+    --accent-foreground: 38 45% 92%;
+
+    --border: 38 28% 83%;
+    --input: 38 28% 83%;
+    --ring: 38 56% 49%;
+
+    --radius: 0.75rem;
+
+    --luxury-cream: 38 45% 92%;
+    --luxury-black: 28 15% 9%;
+    --luxury-gold: 38 56% 49%;
+    --luxury-green: 120 10% 19%;
+    --luxury-white: 0 0% 100%;
+
+    --gradient-hero: linear-gradient(180deg, transparent 0%, rgba(28,24,19,0.4) 100%);
+    --gradient-card: linear-gradient(180deg, transparent 0%, rgba(28,24,19,0.6) 100%);
+
+    --shadow-elegant: 0 10px 40px -10px rgba(28, 24, 19, 0.12);
+    --shadow-card: 0 4px 20px -4px rgba(196, 151, 58, 0.1);
+
+    --sidebar-background: 38 45% 92%;
+    --sidebar-foreground: 28 15% 9%;
+    --sidebar-primary: 38 56% 49%;
+    --sidebar-primary-foreground: 38 45% 92%;
+    --sidebar-accent: 38 28% 88%;
+    --sidebar-accent-foreground: 28 15% 9%;
+    --sidebar-border: 38 28% 83%;
+    --sidebar-ring: 38 56% 49%;
+  }
+
+  .dark {
+    --background: 28 15% 9%;
+    --foreground: 38 45% 92%;
+
+    --card: 28 12% 13%;
+    --card-foreground: 38 45% 92%;
+
+    --popover: 28 12% 13%;
+    --popover-foreground: 38 45% 92%;
+
+    --primary: 38 56% 49%;
+    --primary-foreground: 28 15% 9%;
+
+    --secondary: 28 12% 18%;
+    --secondary-foreground: 38 45% 92%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --muted: 28 12% 18%;
+    --muted-foreground: 38 20% 65%;
+
+    --accent: 38 56% 49%;
+    --accent-foreground: 28 15% 9%;
+
+    --border: 28 12% 20%;
+    --input: 28 12% 20%;
+    --ring: 38 56% 49%;
+
+    --sidebar-background: 28 15% 9%;
+    --sidebar-foreground: 38 45% 92%;
+    --sidebar-primary: 38 56% 49%;
+    --sidebar-primary-foreground: 28 15% 9%;
+    --sidebar-accent: 28 12% 18%;
+    --sidebar-accent-foreground: 38 45% 92%;
+    --sidebar-border: 28 12% 20%;
+    --sidebar-ring: 38 56% 49%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    background-color: #F6EFE3;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F6EFE3;
+    color: #1C1813;
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(196, 151, 58, 0.25);
+    color: #1C1813;
+  }
+}
+
+/* ---- Scroll reveal ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-delay-1 { transition-delay: 0.12s; }
+.reveal-delay-2 { transition-delay: 0.24s; }
+.reveal-delay-3 { transition-delay: 0.36s; }
+.reveal-delay-4 { transition-delay: 0.48s; }
+
+/* ---- Hero entrance ---- */
+.hero-item {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: hero-enter 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes hero-enter {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---- SVG ornament draw ---- */
+.ornament-path {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: ornament-draw 1.6s ease forwards 0.3s;
+}
+
+@keyframes ornament-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ---- Utilities ---- */
+@layer utilities {
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* ---- Mapbox overrides ---- */
+.mapboxgl-ctrl-logo { display: none !important; }
+.mapboxgl-ctrl-attrib { display: none !important; }
